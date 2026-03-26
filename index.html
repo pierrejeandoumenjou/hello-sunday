@@ -5,36 +5,224 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hello Sunday</title>
   <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
+      min-height: 100vh;
+      background: #000010;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      height: 100vh;
-      margin: 0;
-      font-family: sans-serif;
-      background: #f9f9f9;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
     }
+
+    /* Stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--dur) ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(1); }
+      to   { opacity: 1;   transform: scale(1.4); }
+    }
+
+    /* Nebula glow */
+    .nebula {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+      opacity: 0.25;
+    }
+    .nebula-1 { width: 600px; height: 600px; background: #6a00ff; top: -150px; left: -150px; }
+    .nebula-2 { width: 500px; height: 500px; background: #00c8ff; bottom: -100px; right: -100px; }
+    .nebula-3 { width: 400px; height: 400px; background: #ff0080; top: 30%; left: 40%; }
+
+    /* Planets */
+    .planet {
+      position: fixed;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    /* Big purple planet — top right */
+    .planet-1 {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle at 35% 35%, #c084fc, #4c1d95 60%, #1e0a3c);
+      top: -60px; right: -60px;
+      box-shadow: inset -20px -20px 40px rgba(0,0,0,0.6), 0 0 60px #7c3aed55;
+    }
+    /* Ring around planet-1 */
+    .planet-1::after {
+      content: '';
+      position: absolute;
+      width: 360px; height: 80px;
+      border: 14px solid rgba(196,132,252,0.35);
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotateX(70deg);
+    }
+    /* Small blue planet — bottom left */
+    .planet-2 {
+      width: 140px; height: 140px;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc, #1d4ed8 55%, #0c1445);
+      bottom: 40px; left: -30px;
+      box-shadow: inset -12px -12px 30px rgba(0,0,0,0.5), 0 0 40px #3b82f655;
+      animation: float 6s ease-in-out infinite;
+    }
+    /* Tiny orange moon — mid right */
+    .planet-3 {
+      width: 70px; height: 70px;
+      background: radial-gradient(circle at 35% 30%, #fdba74, #c2410c 60%, #431407);
+      top: 55%; right: 80px;
+      box-shadow: inset -6px -6px 15px rgba(0,0,0,0.5), 0 0 20px #f9731655;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+
+    /* Shooting stars */
+    .shoot {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      background: white;
+      z-index: 1;
+      animation: shoot var(--sd) linear infinite;
+      animation-delay: var(--delay);
+      opacity: 0;
+    }
+    .shoot::after {
+      content: '';
+      position: absolute;
+      right: 2px; top: 0;
+      width: 120px; height: 1px;
+      background: linear-gradient(to left, white, transparent);
+    }
+    @keyframes shoot {
+      0%   { transform: translate(0, 0) rotate(-35deg); opacity: 1; }
+      100% { transform: translate(600px, 350px) rotate(-35deg); opacity: 0; }
+    }
+
+    /* Content */
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+
     h1 {
-      margin-bottom: 24px;
-      color: #222;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #e0c3fc, #ffffff, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      filter: drop-shadow(0 0 30px rgba(167,139,250,0.6));
+      animation: pulse 4s ease-in-out infinite;
     }
+
+    @keyframes pulse {
+      0%, 100% { filter: drop-shadow(0 0 30px rgba(167,139,250,0.6)); }
+      50%       { filter: drop-shadow(0 0 60px rgba(167,139,250,1)); }
+    }
+
+    p.sub {
+      margin-top: 12px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
     button {
-      padding: 12px 32px;
-      font-size: 16px;
-      background: #4f46e5;
+      margin-top: 48px;
+      padding: 18px 56px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: white;
-      border: none;
-      border-radius: 8px;
+      background: transparent;
+      border: 2px solid rgba(167,139,250,0.7);
+      border-radius: 50px;
       cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.2s;
+      backdrop-filter: blur(10px);
     }
+    button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(124,58,237,0.4), rgba(59,130,246,0.4));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    button:hover::before { opacity: 1; }
     button:hover {
-      background: #4338ca;
+      border-color: rgba(167,139,250,1);
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(124,58,237,0.6), 0 0 60px rgba(124,58,237,0.2);
     }
+    button span { position: relative; z-index: 1; }
   </style>
 </head>
 <body>
-  <h1>Hello Sunday</h1>
-  <button>Click me</button>
+
+  <!-- Nebula -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <!-- Stars (generated by JS) -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Shooting stars -->
+  <div class="shoot" style="--sd:4s; --delay:0s;  top:10%; left:10%;"></div>
+  <div class="shoot" style="--sd:6s; --delay:2s;  top:20%; left:30%;"></div>
+  <div class="shoot" style="--sd:5s; --delay:4s;  top:5%;  left:60%;"></div>
+
+  <!-- Planets -->
+  <div class="planet planet-1"></div>
+  <div class="planet planet-2"></div>
+  <div class="planet planet-3"></div>
+
+  <!-- Main content -->
+  <div class="content">
+    <h1>Hello Sunday</h1>
+    <p class="sub">somewhere in the universe</p>
+    <button><span>Launch into space</span></button>
+  </div>
+
+  <script>
+    const container = document.getElementById('stars');
+    for (let i = 0; i < 200; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 0.5;
+      s.style.cssText = `
+        width:${size}px; height:${size}px;
+        top:${Math.random()*100}%;
+        left:${Math.random()*100}%;
+        --dur:${(Math.random()*3+1.5).toFixed(1)}s;
+        animation-delay:${(Math.random()*3).toFixed(1)}s;
+      `;
+      container.appendChild(s);
+    }
+  </script>
 </body>
 </html>
